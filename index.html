@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Codi Classifieds – HTML Template</title>
+  <meta name="description" content="Lightweight classifieds homepage template with VIP/Super/Normal ad tiers, search, category filters, and recent toggle."/>
+  <style>
+    :root{
+      --bg:#f7f8fb;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--brand:#4f46e5;--ring:#c7d2fe;
+      --vip-bg:#fef3c7;--vip-text:#92400e;--super-bg:#f3e8ff;--super-text:#6b21a8;--normal-bg:#e2e8f0;--normal-text:#334155;
+    }
+    *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1140px;margin:0 auto;padding:0 16px}
+    .header{position:sticky;top:0;z-index:50;background:#fffcc;backdrop-filter:saturate(1.2) blur(8px);background:#ffffffcc;border-bottom:1px solid #e5e7eb}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+    .brand-badge{height:40px;width:40px;border-radius:14px;display:inline-grid;place-items:center;background:var(--brand);color:#fff}
+    .row{display:flex;gap:12px;align-items:center}
+    .grow{flex:1}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #e5e7eb;background:#fff;border-radius:14px;padding:10px 14px;font-weight:600;cursor:pointer}
+    .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+    .btn.switch{border-color:#cbd5e1}
+    .search{position:relative}
+    .search input{width:100%;padding:12px 14px 12px 40px;border:1px solid #e5e7eb;border-radius:14px}
+    .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+    select, .toggle{border:1px solid #e5e7eb;border-radius:14px;padding:10px 12px;background:#fff}
+    .toggle.active{background:#eef2ff;border-color:var(--ring)}
+    .grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:14px}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .card{background:var(--card);border:1px solid #e5e7eb;border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    .card img{width:100%;height:220px;object-fit:cover;display:block}
+    .pill{position:absolute;left:12px;top:12px;font-size:12px;font-weight:700;border-radius:999px;padding:6px 10px;display:inline-flex;align-items:center;gap:6px}
+    .pill.vip{background:var(--vip-bg);color:var(--vip-text)}
+    .pill.super{background:var(--super-bg);color:var(--super-text)}
+    .pill.normal{background:var(--normal-bg);color:var(--normal-text)}
+    .card-body{padding:14px}
+    .muted{color:var(--muted);font-size:14px}
+    .price{font-weight:800;font-size:18px;margin:6px 0}
+    .title{font-weight:700;line-height:1.3}
+    .badgebar{display:flex;gap:6px;flex-wrap:wrap}
+    .section-title{margin:28px 0 12px;font-weight:800}
+    .vip-row{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:12px;overflow-x:auto;padding-bottom:6px}
+    @media(min-width:900px){.vip-row{grid-auto-columns:33%}}
+    .footer{border-top:1px solid #e5e7eb;margin-top:24px;padding:20px 0;color:var(--muted);font-size:14px}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container" style="padding:12px 16px;display:flex;align-items:center;gap:12px">
+      <div class="brand">
+        <span class="brand-badge">C</span>
+        <span>Codi Classifieds</span>
+      </div>
+      <div class="grow"></div>
+      <button class="btn switch" id="langBtn" title="Switch language">EN</button>
+      <button class="btn primary" onclick="alert('This is a static demo. Hook this to a backend to post ads!')">Post Ad</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding:16px 0 28px">
+    <!-- Search & Filters -->
+    <div class="row" style="flex-wrap:wrap;align-items:stretch">
+      <div class="search grow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="q" placeholder="Search ads (title, category, location)" />
+      </div>
+      <select id="cat">
+        <option value="All">All categories</option>
+        <option>Vehicles</option>
+        <option>Real Estate</option>
+        <option>Jobs</option>
+        <option>Electronics</option>
+        <option>Services</option>
+        <option>Fashion</option>
+        <option>Personal</option>
+        <option>Other</option>
+      </select>
+      <button id="recentBtn" class="toggle active">Recent (≤ 48h)</button>
+      <button id="allBtn" class="toggle">Browse all</button>
+    </div>
+
+    <!-- VIP strip -->
+    <h3 class="section-title">VIP Ads</h3>
+    <div id="vipRow" class="vip-row"></div>
+
+    <!-- Normal grid -->
+    <h3 class="section-title">All Ads</h3>
+    <div id="grid" class="grid"></div>
+
+    <p id="empty" class="muted hidden" style="text-align:center;padding:40px 8px;border:1px dashed #e5e7eb;border-radius:16px">No ads found. Try different filters or add a new ad.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Codi Classifieds</div>
+      <div>VIP & Super auto-downgrade after 24h • Ads expire after 30 days • Search defaults to ≤48h</div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Demo data =====
+    const HOUR = 1000*60*60; const DAY = 24*HOUR;
+    const now = () => Date.now();
+    const ads = [
+      {id:crypto.randomUUID(), title:"iPhone 13 Pro 128GB — Mint", price:235000, category:"Electronics", desc:"Lightly used, original box & charger. Colombo 03.", location:"Colombo", tier:"vip", createdAt: now()-6*HOUR, img:"https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=1600&auto=format&fit=crop"},
+      {id:crypto.randomUUID(), title:"2BR Apartment for Rent — Mount Lavinia", price:145000, category:"Real Estate", desc:"Sea-view, furnished, parking.", location:"Mount Lavinia", tier:"super", createdAt: now()-20*HOUR, img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1600&auto=format&fit=crop"},
+      {id:crypto.randomUUID(), title:"Toyota Aqua 2015 – Excellent", price:6850000, category:"Vehicles", desc:"Single owner, service records.", location:"Galle", tier:"vip", createdAt: now()-30*HOUR, img:"https://images.unsplash.com/photo-1549921296-3ecf9c41e1aa?q=80&w=1600&auto=format&fit=crop"},
+      {id:crypto.randomUUID(), title:"Part-time Graphic Designer", price:0, category:"Jobs", desc:"Remote, flexible hours. Portfolio required.", location:"Kandy", tier:"normal", createdAt: now()-2*DAY, img:"https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?q=80&w=1600&auto=format&fit=crop"},
+      {id:crypto.randomUUID(), title:"Massage & Spa – Colombo 07", price:0, category:"Personal", desc:"Professional service, appointment only.", location:"Colombo 07", tier:"normal", createdAt: now()-36*HOUR, img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1600&auto=format&fit=crop"},
+      {id:crypto.randomUUID(), title:"Laptop ASUS VivoBook 15", price:195000, category:"Electronics", desc:"Core i5, 8GB, 512GB SSD.", location:"Kurunegala", tier:"super", createdAt: now()-60*HOUR, img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1600&auto=format&fit=crop"}
+    ];
+
+    function effectiveTier(ad){
+      const age = now() - ad.createdAt;
+      if(age>30*DAY) return 'expired';
+      if((ad.tier==='vip'||ad.tier==='super') && age>24*HOUR) return 'normal';
+      return ad.tier;
+    }
+
+    const fmtLKR = n => n&&n>0 ? new Intl.NumberFormat('en-LK',{style:'currency',currency:'LKR',maximumFractionDigits:0}).format(n) : 'Negotiable';
+    const timeAgo = ts => {const d=now()-ts; if(d<HOUR) return Math.floor(d/60000)+"m ago"; if(d<DAY) return Math.floor(d/HOUR)+"h ago"; return Math.floor(d/DAY)+"d ago"};
+
+    const state = { q:'', cat:'All', recent:true };
+
+    const $ = sel => document.querySelector(sel);
+    const grid = $('#grid');
+    const vipRow = $('#vipRow');
+    const empty = $('#empty');
+
+    function render(){
+      const maxAge = state.recent ? 48*HOUR : 365*DAY;
+      const q = state.q.trim().toLowerCase();
+
+      const enriched = ads.map(a=>({...a, tierNow: effectiveTier(a)}))
+        .filter(a=>a.tierNow!=='expired')
+        .filter(a=> now()-a.createdAt <= maxAge)
+        .filter(a=> state.cat==='All' ? true : a.category===state.cat)
+        .filter(a=> q==='' ? true : (a.title+" "+a.desc+" "+a.category+" "+a.location).toLowerCase().includes(q))
+        .sort((a,b)=>{
+          const order = {vip:0, super:1, normal:2};
+          const d = (order[a.tierNow]??3)-(order[b.tierNow]??3);
+          if(d!==0) return d; return b.createdAt - a.createdAt;
+        });
+
+      // VIP strip
+      vipRow.innerHTML = '';
+      enriched.filter(a=>a.tierNow==='vip').forEach(a=> vipRow.appendChild(card(a,true)) );
+      if(vipRow.children.length===0){ vipRow.innerHTML = '<div class="muted">No VIP ads right now.</div>'; }
+
+      // Grid
+      grid.innerHTML='';
+      enriched.forEach(a=> grid.appendChild(card(a,false)) );
+
+      empty.classList.toggle('hidden', enriched.length>0);
+    }
+
+    function card(ad,compact){
+      const wrap = document.createElement('article');
+      wrap.className='card';
+      wrap.innerHTML = `
+        <div style="position:relative">
+          <img src="${ad.img}" alt="${ad.title}">
+          <span class="pill ${ad.tierNow}">${ad.tierNow.toUpperCase()}</span>
+        </div>
+        <div class="card-body">
+          <div class="title">${ad.title}</div>
+          <div class="muted" style="display:flex;gap:6px;align-items:center;margin-top:4px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            ${ad.location} • ${ad.category}
+          </div>
+          <div class="price">${fmtLKR(ad.price)}</div>
+          <div class="muted">${timeAgo(ad.createdAt)}</div>
+        </div>`;
+      return wrap;
+    }
+
+    // UI events
+    document.getElementById('q').addEventListener('input', e=>{state.q=e.target.value; render();});
+    document.getElementById('cat').addEventListener('change', e=>{state.cat=e.target.value; render();});
+    document.getElementById('recentBtn').addEventListener('click', ()=>{
+      state.recent=true; document.getElementById('recentBtn').classList.add('active'); document.getElementById('allBtn').classList.remove('active'); render();
+    });
+    document.getElementById('allBtn').addEventListener('click', ()=>{
+      state.recent=false; document.getElementById('allBtn').classList.add('active'); document.getElementById('recentBtn').classList.remove('active'); render();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Language switch (demo only)
+    document.getElementById('langBtn').addEventListener('click', (e)=>{
+      const curr = e.target.textContent.trim();
+      const next = curr==='EN' ? 'SI' : curr==='SI' ? 'TA' : 'EN';
+      e.target.textContent = next;
+      // In a real app, plug in i18n strings here.
+    });
+
+    render();
+  </script>
+</body>
+</html>
